@@ -2,7 +2,7 @@
 
 import { deals } from "./deals-data.js";
 import { applyFilters, categoriesOf, emptyFilters, storesOf } from "./filters.js";
-import { renderCompare, renderGrid, renderStats } from "./render.js";
+import { renderCompare, renderGrid, renderStats, renderTopList } from "./render.js";
 
 const $ = (id) => document.getElementById(id);
 const grid = $("grid");
@@ -25,6 +25,7 @@ function redraw() {
   const kept = applyFilters(deals, filters);
   renderGrid(grid, kept);
   renderCompare($("compare-zone"), kept);
+  renderTopList($("top-zone"), kept);
   empty.hidden = kept.length > 0;
   showing.textContent = `Showing ${kept.length} of ${deals.length} deals`;
   const note = document.createElement("small");

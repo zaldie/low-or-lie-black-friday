@@ -1,7 +1,7 @@
 // render.js — turns deals into the board: stat strip, cards, and the cross-store comparison band.
 // Everything is built with textContent / DOM calls, so a product name can never break the page.
 
-import { money, percentOff, savingOf, verdictOf } from "./verdict.js";
+import { dealScore, money, percentOff, savingOf, verdictOf } from "./verdict.js";
 import { crossStoreGroups } from "./filters.js";
 
 function el(tag, className, text) {
@@ -51,7 +51,7 @@ export function dealCard(deal) {
     el("span", "pct", `-${percentOff(deal)}%`),
   );
   card.append(priceRow);
-  card.append(el("div", "save-line", `You save ${money(savingOf(deal))} on the usual price`));
+  card.append(el("div", "save-line", `You save ${money(savingOf(deal))} on the usual price · Score ${dealScore(deal).toFixed(1)}`));
 
   card.append(el("p", "evidence", `“${deal.evidence}”`));
 
@@ -79,6 +79,43 @@ export function dealCard(deal) {
 
 export function renderGrid(root, deals) {
   root.replaceChildren(...deals.map(dealCard));
+}
+
+/**
+ * The dense ranked strip: the eight best-scoring deals in the current view, one line each,
+ * so the strongest checked deals are readable at a glance before the card grid starts.
+ */
+export function renderTopList(root, deals) {
+  root.replaceChildren();
+  if (deals.length === 0) return;
+  const top = [...deals].sort((a, b) => dealScore(b) - dealScore(a)).slice(0, 8);
+  const band = el("div", "top-list");
+  const head = el("div", "top-head");
+  head.append(el("h2", "", "Top deals by score"));
+  head.append(el("span", "top-note", "Score = % off + verdict bonus + dollars saved (capped). A padded \u201Cwas\u201D costs 25 points, so the lies sink."));
+  band.append(head);
+  const rows = el("div", "top-rows");
+  top.forEach((deal, i) => {
+    const verdict = verdictOf(deal);
+    const row = el("div", "top-row");
+    row.append(el("span", "top-rank", `#${i + 1}`));
+    row.append(el("b", "top-title", deal.title));
+    row.append(el("span", "top-store", deal.store));
+    row.append(el("b", "top-price", money(deal.price)));
+    row.append(el("span", "top-was", money(deal.was)));
+    row.append(el("span", "pct", `-${percentOff(deal)}%`));
+    row.append(el("span", `badge badge-${verdict.key}`, verdict.label));
+    row.append(el("span", "top-score", `Score ${dealScore(deal).toFixed(1)}`));
+    row.append(el("span", "top-checked", `Checked ${deal.checkedLabel} · ${deal.source}`));
+    const btn = el("a", "top-view", "View →");
+    btn.href = deal.url;
+    btn.target = "_blank";
+    btn.rel = "noopener";
+    row.append(btn);
+    rows.append(row);
+  });
+  band.append(rows);
+  root.append(band);
 }
 
 export function renderCompare(root, deals) {

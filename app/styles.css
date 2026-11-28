@@ -112,6 +112,29 @@ body {
 .compare-row b { font-size: 15px; }
 .compare-row .winner { color: var(--green); font-weight: 800; }
 
+/* ---------- top deals by score ---------- */
+#top-zone:empty { display: none; }
+.top-list {
+  margin-top: 11px; background: var(--forest); border-radius: var(--radius); padding: 9px 16px 11px;
+}
+.top-head { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.top-head h2 { margin: 0; font-size: 16px; color: #fff; }
+.top-note { font-size: 12px; color: #b9cabd; }
+.top-rows { display: grid; gap: 5px; margin-top: 7px; }
+.top-row {
+  display: flex; gap: 9px; align-items: baseline; flex-wrap: wrap; background: #ffffff10;
+  border: 1px solid #ffffff22; border-radius: 8px; padding: 5px 11px; font-size: 13.5px; color: #e7ede4;
+}
+.top-rank { font-weight: 800; color: var(--amber); min-width: 26px; }
+.top-title { color: #fff; }
+.top-store { color: #b9cabd; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+.top-price { color: var(--amber); font-size: 15px; }
+.top-was { color: #93a495; text-decoration: line-through; font-size: 12.5px; }
+.top-score { font-weight: 700; color: #fff; }
+.top-checked { color: #9fb3a4; font-size: 12px; }
+.top-view { color: var(--amber); font-weight: 700; text-decoration: none; margin-left: auto; }
+.top-view:hover { text-decoration: underline; }
+
 /* ---------- deal grid ---------- */
 .grid { margin-top: 11px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .card {
