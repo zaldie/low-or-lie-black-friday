@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low or Lie? — Black Friday deals, checked one by one</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, each checked by hand with its sale price, usual price, the store link and an honest verdict: a true new low, a strong price, a routine sale, or an inflated fake discount.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">L<span>?</span></div>
+      <div class="brand-text">
+        <h1>Low <em>or</em> Lie?</h1>
+        <p class="tagline">Black Friday deals, checked one by one — the real lows, and the fake discounts exposed.</p>
+      </div>
+    </div>
+    <div class="checked-stamp">
+      <strong id="stamp-count">40 deals checked</strong>
+      <span id="stamp-when">Checked 25 – 28 Nov 2026</span>
+      <span id="stamp-note">Every price read at the store or a named deals source</span>
+    </div>
+  </div>
+  <div class="stats-strip" id="stats-strip" aria-label="Board totals"></div>
+</header>
+
+<main class="page">
+  <section class="verdict-legend" aria-label="How to read the verdicts">
+    <h2 class="legend-title">Every deal gets a verdict</h2>
+    <ul class="legend-list">
+      <li><span class="badge badge-newlow">NEW LOW</span> The lowest price we have seen for it — buy with confidence.</li>
+      <li><span class="badge badge-strong">STRONG</span> A genuinely good price, well under what it usually sells for.</li>
+      <li><span class="badge badge-routine">ROUTINE</span> A normal sale price it hits again and again — no rush.</li>
+      <li><span class="badge badge-inflated">INFLATED</span> The “was” price is padded, or the same money buys it elsewhere any week.</li>
+    </ul>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="controls-row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input id="f-search" type="search" placeholder="Search products, brands, stores…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="f-category"></select>
+      </label>
+      <label>Store
+        <select id="f-store"></select>
+      </label>
+      <label>Discount
+        <select id="f-discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+          <option value="60">60% off or more</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="f-verdict">
+          <option value="any">Any verdict</option>
+          <option value="newlow">New low only</option>
+          <option value="strong">Strong or better</option>
+          <option value="routine">Routine</option>
+          <option value="inflated">Inflated — the lies</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="f-sort">
+          <option value="verdict">Best verdict first</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="percent">Biggest discount (%)</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls-row controls-row-sub">
+      <p class="showing" id="showing" aria-live="polite"></p>
+      <div class="quick-actions">
+        <button type="button" class="chip" id="q-newlow">Show new lows</button>
+        <button type="button" class="chip chip-lie" id="q-lies">Show the lies</button>
+        <button type="button" class="chip" id="q-clear">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare-zone" aria-label="Same product, two stores"></section>
+
+  <section class="grid" id="grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deal matches that mix. Loosen a filter — the lies hide when everything is filtered out.</p>
+
+  <footer class="colophon">
+    <h2>How these were checked</h2>
+    <p>Each price on this board was read between 25 and 28 November 2026 at the store named on its card, or in the named deals source listed under it, and the discount is the sale price against the usual price shown there. A verdict weighs that source’s own price history notes: a deal is only a NEW LOW when the source calls it the lowest seen, and INFLATED when the “was” price is one the product rarely sells at. Prices move fast on Black Friday weekend — the check time on every card says when its price was last read.</p>
+    <p class="colophon-small">Low or Lie? is an independent deal board. Store names name the sellers; links go to the product at that store. No prices are fetched live — this page is a checked snapshot, and it works fully offline.</p>
+  </footer>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
