@@ -35,5 +35,8 @@ export function verdictScore(deal) {
 /** Money as a shopper reads it: whole dollars plain, cents only when they matter. */
 export function money(value) {
   const rounded = Math.round(value * 100) / 100;
-  return Number.isInteger(rounded) ? `$${rounded.toLocaleString("en-US")}` : `$${rounded.toFixed(2)}`;
+  return "$" + rounded.toLocaleString("en-US", {
+    minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
 }
